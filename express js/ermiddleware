@@ -1,0 +1,18 @@
+import express from "express"
+const app =express();
+
+app.get("/",(req,resp)=>{
+resp.send("Home page")
+});
+app.get("/login",(req,resp)=>{
+resp.send1("login page")
+});
+app.get("/about",(req,resp)=>{
+resp.send("About page")
+});
+//error handling
+function errorHandling(error, req, resp,next){
+resp.status(error.status || 500).send("try")
+}
+app.use(errorHandling)
+app.listen(3000)
